@@ -19,6 +19,12 @@ app.get('/api/status', (req, res) => {
 });
 
 // Démarrer le serveur
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// Démarrer le serveur uniquement si ce fichier est exécuté directement
+if (require.main === module) {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
+
+// Exporter l'application pour les tests
+module.exports = app;
